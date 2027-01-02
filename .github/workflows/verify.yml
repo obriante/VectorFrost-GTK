@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - name: Lint GNOME JavaScript
+      - name: Lint test code
         shell: bash
         run: |
           tools="$RUNNER_TEMP/js-tools"
@@ -39,7 +39,7 @@ jobs:
           }];
           JS
           git ls-files -z '*.js' '*.mjs' | xargs -0 "$tools/node_modules/.bin/eslint" --no-ignore -c "$tools/eslint.config.mjs"
-      - name: Lint GTK and Shell stylesheets
+      - name: Lint GTK stylesheets
         shell: bash
         run: |
           tools="$RUNNER_TEMP/css-tools"
@@ -52,4 +52,4 @@ jobs:
           git ls-files -z '*.css' | xargs -0 "$tools/node_modules/.bin/stylelint" --config "$tools/stylelint.json"
       - name: Test component behavior and resources
         run: |
-          node tests/test_theme.mjs
+          node tests/test_gtk.mjs
