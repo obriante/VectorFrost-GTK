@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026-2027 VectorFrost contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Verify component
+on:
+  push:
+    paths-ignore: ['**/*.md', 'screenshots/**', 'AUTHOR', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**/*.md', 'screenshots/**', 'AUTHOR', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint test code
+        shell: bash
+        run: |
+          tools="$RUNNER_TEMP/js-tools"
+          npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund eslint@10.17.0 @eslint/js@10.0.1
+          cat > "$tools/eslint.config.mjs" <<'JS'
+          import js from '@eslint/js';
+          export default [js.configs.recommended, {
+            languageOptions: {globals: {global:'readonly', console:'readonly', TextDecoder:'readonly',
+              TextEncoder:'readonly', log:'readonly', logError:'readonly'}},
+            rules: {'no-unused-vars':['error',{argsIgnorePattern:'^_'}], 'no-empty':['error',{allowEmptyCatch:true}],
+              'no-promise-executor-return':'error', eqeqeq:['error','smart'], 'prefer-const':'error'}
+          }];
+          JS
+          git ls-files -z '*.js' '*.mjs' | xargs -0 "$tools/node_modules/.bin/eslint" --no-ignore -c "$tools/eslint.config.mjs"
+      - name: Lint GTK stylesheets
+        shell: bash
+        run: |
+          tools="$RUNNER_TEMP/css-tools"
+          npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund stylelint@18.3.0
+          cat > "$tools/stylelint.json" <<'JSON'
+          {"rules":{"block-no-empty":true,"color-no-invalid-hex":true,"declaration-block-no-duplicate-properties":true,
+            "declaration-block-no-shorthand-property-overrides":true,"no-duplicate-selectors":true,
+            "string-no-newline":true,"unit-no-unknown":true}}
+          JSON
+          git ls-files -z '*.css' | xargs -0 "$tools/node_modules/.bin/stylelint" --config "$tools/stylelint.json"
+      - name: Test component behavior and resources
+        run: |
+          node tests/test_gtk.mjs

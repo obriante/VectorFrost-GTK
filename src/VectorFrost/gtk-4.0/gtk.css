@@ -1,0 +1,12 @@
+/* SPDX-FileCopyrightText: 2027 VectorFrost contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+@import url("resource:///org/gtk/libgtk/theme/Default/gtk.css");
+@define-color vf_canvas #eaf1f5;
+@define-color vf_surface #f9fcfe;
+@define-color vf_chrome #dceaf0;
+@define-color vf_ink #193449;
+@define-color vf_edge #acc6ce;
+@define-color vf_accent #09696c;
+@define-color vf_hover #085458;
+@define-color vf_wash #d3f2ef;
+@import url("../controls.css");
