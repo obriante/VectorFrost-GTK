@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2027 VectorFrost contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=VectorFrost
+Comment=Glacier surfaces and deep teal accents
+
+[X-GNOME-Metatheme]
+GtkTheme=VectorFrost

@@ -1,0 +1,64 @@
+/* SPDX-FileCopyrightText: 2027 VectorFrost contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+@define-color theme_selected_bg_color @vf_accent;
+@define-color theme_selected_fg_color #ffffff;
+@define-color accent_bg_color @vf_accent;
+@define-color accent_fg_color #ffffff;
+
+window.background, dialog.background {
+  background-color: @vf_canvas;
+  color: @vf_ink;
+}
+headerbar, .titlebar:not(headerbar) {
+  background-image: linear-gradient(to bottom, @vf_surface, @vf_chrome);
+  color: @vf_ink;
+  border-bottom: 1px solid @vf_edge;
+  box-shadow: inset 0 -2px @vf_accent;
+  text-shadow: none;
+}
+headerbar:backdrop {
+  background-image: none;
+  background-color: @vf_canvas;
+  box-shadow: none;
+}
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked):not(:disabled) {
+  background-image: none;
+  background-color: @vf_surface;
+  color: @vf_ink;
+  text-shadow: none;
+  border-color: @vf_edge;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px alpha(@vf_ink, 0.08);
+}
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked):not(:disabled):hover {
+  background-color: @vf_wash;
+  border-color: @vf_accent;
+}
+button.suggested-action:not(:disabled), switch:checked:not(:disabled),
+check:checked:not(:disabled), radio:checked:not(:disabled),
+progressbar progress, scale highlight, selection {
+  background-image: none;
+  background-color: @vf_accent;
+  color: #ffffff;
+  border-color: @vf_accent;
+  text-shadow: none;
+}
+button.suggested-action:hover:not(:disabled) { background-color: @vf_hover; }
+entry:not(:disabled) {
+  background-color: @vf_surface;
+  color: @vf_ink;
+  border-color: @vf_edge;
+  border-radius: 8px;
+}
+entry:focus {
+  border-color: @vf_accent;
+  box-shadow: 0 0 0 2px alpha(@vf_accent, 0.22);
+}
+.sidebar, .navigation-sidebar { background-color: @vf_chrome; color: @vf_ink; }
+.sidebar row:selected, .navigation-sidebar row:selected, treeview.view:selected {
+  background-color: @vf_accent;
+  color: #ffffff;
+}
+notebook > header { background-color: @vf_chrome; }
+notebook > header tab:checked { box-shadow: inset 0 -3px @vf_accent; }
